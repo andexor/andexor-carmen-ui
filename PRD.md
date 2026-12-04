@@ -80,24 +80,27 @@ Port from the website: Button, IconButton, Input, Textarea, Switch, Badge, Tag, 
 
 ## 4. Forms, dates, and saving
 
-### 4.1 The few-fields rule
+### 4.1 Few required fields, all fields shown (API spec 086)
 
 - Only the fields Master 7 and the API require are required, and each form puts them first, marked "*".
-- Everything optional sits under "More details", collapsed by default, and can be filled in later from the record.
+- Every field a person can set is on the form and on the record screen, grouped under headings, nothing collapsed. Fields the system fills (ids, timestamps, scores, checksums) are shown where useful and never as inputs. An agreement shows the fields that fit its engagement model.
+- Everything optional can be left empty and filled in later.
 - Records are edited in place: click or tap a value, change it, and it saves. There is no edit mode and no Save button on a record screen.
-- Pick lists come from `GET /srt`. Defaults are preselected, except where the API has none (the renewal policy).
+- Pick lists come from `GET /srt`, and owners from `GET /users` (active users only; an inactive owner is still named). Defaults are preselected, except where the API has none (the renewal policy).
 - A form never loses typing: drafts survive a reload.
 - Whenever a search or a lookup finds more than one match, the UI shows a list to choose from (constitution X).
 
-| Form | Required, and shown | Under "More details", collapsed |
+| Form | Required, first | Also shown |
 | --- | --- | --- |
-| Quick add | Company name or website, in one field | Contact name, note, phone, email, source, city |
-| Contact | Name or email | Phone, title, role, notes, primary |
-| Note or activity | Nothing (the text box is shown) | Kind (Note preselected), date and time, contact, deal |
-| Task | Title, and a company (outright, filled in from the screen, or by its deal or agreement; API spec 066) | Due date, deal, agreement |
-| Deal | Nothing (the company is known) | Services, stage, name, model, values, expected close, contact |
-| Agreement | Type | Title, status, parent, model, amounts, dates, renewal, services, file |
-| Rubric criterion | Prompt | Section, service, answer type, weight, help text, points configuration, fact key |
+| Quick add | Company name or website, in one field | Every other company field, a contact, and a note |
+| Contact | Name or email | Every other contact field |
+| Note or activity | Nothing | Text, kind (Note preselected), date and time, contact, deal |
+| Task | Title, and a company (outright, filled in from the screen, or by its deal or agreement; API spec 066) | Due date, status, owner, deal, agreement |
+| Deal | Nothing (the company is known) | Every other deal field and its services |
+| Agreement | Type | Every other field that fits the model, services, and a file |
+| Rubric criterion | Prompt | Every other criterion field |
+
+Saving a lead still takes one field and one tap (Master 11): the other fields sit below and are never in the way of saving.
 
 Quick add accepts either a name or a website in one field. If the website already belongs to a company (409), it offers to open that company. Quick add is up to three writes (company, contact, note): the company is created first, and when a later write fails, the typed text stays as a draft on that company, the screen says what was saved, and a retry never creates the company again.
 
@@ -109,11 +112,11 @@ The API reads only dates stated outright and refuses a relative one with 400. Th
 
 ### 4.3 Saving without losing data
 
-- A save sends only the fields that changed. Fields that are checked together (an agreement's renewal policy, end date, and term; a criterion's answer type and configuration) are edited in one panel and sent in one call, and the screen states the rule before sending.
-- The API has no conditional edit: the later save wins, so a stale screen can overwrite a newer value. The UI reads the record again when a screen regains focus and before it opens a value for editing (discovery D7).
+- A save sends only the fields the person changed, never the whole form. The API reads the record and writes only what differs (API spec 063), so a screen that is out of date does not overwrite the fields the person left alone. A form test fails when an untouched field is sent. Fields that are checked together (an agreement's renewal policy, end date, and term; a criterion's answer type and configuration) are edited in one panel and sent in one call, and the screen states the rule before sending.
+- When two people change the same field, the later save wins. The UI reads the record again when a screen regains focus.
 - A change is optimistic: the screen changes at once, then confirms. A failed save restores the old value and says so, with the `request_id`.
 - A 409 has a different meaning on each endpoint (a duplicate website, an entry that cannot be changed, a blocked delete, a refused renewal or proposals start, a record that kept changing). Each is explained for its endpoint, and typed text is kept.
-- Undo, in the toast of a save, is offered only where writing the old value back restores the old state, and only while the field still holds the value that save wrote (read first; D7). An answer that automation held is undone with `automatic`. There is no undo for a fact's value, an agreement's status or end date, or a delete; a delete asks first.
+- Undo, in the toast of a save, is offered only where writing the old value back restores the old state, and only while the field still holds the value that save wrote (read first). An answer that automation held is undone with `automatic`. There is no undo for a fact's value, an agreement's status or end date, or a delete; a delete asks first.
 - Setting a one-time agreement to Completed starts its proposals job: paid models and an email. The UI asks first.
 - No create has an idempotency key. Anything that creates, deletes, spends money, or sends email is disabled from the first press until the answer arrives. When the answer is lost, the UI reads the list and asks the person; it never sends again by itself.
 
@@ -134,10 +137,10 @@ An empty Today says so plainly and offers Add.
 
 ### 5.2 Companies
 
-- A table on wide screens, cards on phones: name, stage, Fit, Need, recommendation, next task, last activity (the last two need the API).
+- A table on wide screens, cards on phones: name, stage, Fit, Need, recommendation, next task, last activity (the last two need the API). Owners are named from `GET /users`.
 - Stage tabs: All, Leads, Prospects, Customers, Former, Disqualified. Filters: source, recommendation, archived, "mine" by owner, and service needed (needs the API). Search finds companies by name, website, or a contact's name or email; archived ones are searched separately. Sort by name, created, Fit, or Need. The view is remembered.
 - A Fit and Need grid view of the same list: each company a dot, Fit across, Need up, the Reach out quadrant marked from the thresholds in the settings. Selecting a dot opens the company; dots at the same spot give a list.
-- Multi-select for: disqualify, archive, set owner (choosing another user needs the API). Each company is its own call, and the result names the ones that failed.
+- Multi-select for: disqualify, archive, set owner (from `GET /users`). Each company is its own call, and the result names the ones that failed.
 - Lists page with the API's cursor. Rows can repeat or be skipped while others write, so rows are matched by id and read again before a bulk action. The grid and any total load every page or say they are partial.
 
 ### 5.3 Company
@@ -262,7 +265,7 @@ Against the preview, every test obeys the rules the API's smoke test obeys:
 - Nothing is deleted, and no delete endpoint is called (API spec 030). Names and websites carry the tag of the run; websites are under `.example`.
 - No paid model and no real email: runs name the stub, and agreements are created with `pipeline_test` (API spec 074).
 
-The smoke test enables the stub model when it is off and restores what it found. The API's pipeline uses the same preview and the same stub, and GitHub cannot make runs in two repos take turns, so a test must not fail only because the other ran (discovery D8).
+The smoke test enables the stub model when it is off and restores what it found. The API's pipeline uses the same preview and the same stub, and the two repos do not take turns (D8), so a test must not fail only because the other ran.
 
 Journeys that delete or undo, and a new uptime measurement of a company that has checks, run against a local API only.
 
@@ -282,6 +285,7 @@ Merge to main  -> the same -> deploy to production
 - Workers Builds stays disconnected. Observability is on at full sampling.
 - The UI's address of the API is `/api/v1` on both hostnames, and a local address in development.
 - The pipeline is recorded in `CICD.md`.
+- Feature 001 starts from these files of `andexor-net-website`, adapted and with exact versions: `package.json` (scripts, the `sharp` override, `allowScripts`), `stubs/sharp/`, `tsconfig.json`, `tsconfig.build.json`, `next.config.ts` (static export and `outputFileTracingRoot`), `eslint.config.mjs`, `vitest.config.ts`, `playwright.config.ts`, `server.ts`, `wrangler.jsonc`, the packages in `setup.sh` (Font Awesome and its kit), `.github/scripts/retry.sh`, and the step in `ci.yml` that writes `.npmrc` from `FONTAWESOME_PACKAGE_TOKEN`.
 
 ## 10. Discovery tasks
 
@@ -293,8 +297,8 @@ Merge to main  -> the same -> deploy to production
 | D4 | The Font Awesome kit in a second repo, locally and in the pipeline | Icon setup |
 | D5 | Photo capture and file pick on a phone inside the FileDrop component | Document upload on mobile |
 | D6 | Local development against a local API: a development proxy, or an allowed origin in the API | The development setup, and whether the API needs a change |
-| D7 | Can undo be made safe with the API as it is (read, compare, write), or does the API need a conditional write for saves and undo? A read before the write leaves a gap | Saving, undo, and whether the API needs a change |
-| D8 | How do the preview runs of the two repos stay out of each other's way? | The smoke test |
+| D7 | Done 2026-12-04: no API change is needed. The API reads the record and writes only what differs (API spec 063) | Saving and undo, section 4.3 |
+| D8 | Done 2026-12-04: the two repos share the preview and do not take turns. It stays this way | The smoke test, section 8 |
 
 ## 11. Out of scope
 
@@ -313,7 +317,7 @@ Specify these in order with `/speckit-specify`. Each is a vertical slice that le
 | --- | --- | --- |
 | 001 | Shell and pipeline | Tokens and components ported from the website, app shell, navigation, sign-in and role handling, API types, CI/CD, discovery D1 to D4 and D6 |
 | 002 | Quick add and Companies | 4.1, 5.2 (table and cards), search |
-| 003 | Company screen: overview, timeline, tasks | 4.2, 4.3, 5.3, 5.9, note box, discovery D7 |
+| 003 | Company screen: overview, timeline, tasks | 4.2, 4.3, 5.3, 5.9, note box |
 | 004 | Scoring by hand | 5.5, score display, Fit and Need grid |
 | 005 | Today | 5.1 |
 | 006 | Facts | 5.4, uptime |
@@ -334,8 +338,7 @@ A feature that needs one of these starts with a specification in `andexor-carmen
 | --- | --- |
 | The service driving Need in the Today leads | 005 |
 | Next task and last activity in the company list, and a filter by service needed | 002 |
-| A list of users, for owner names, the owner filter, and set owner | 002, 004 |
 | When a deal entered its stage | 007 |
 | A list of imports | 010 |
-| A conditional write, if D7 calls for it | 003 |
+| Which contact matched a company search, so search can show the contact | 012 |
 | An anonymous model report | 014 |

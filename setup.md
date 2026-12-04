@@ -32,6 +32,12 @@ The following script was copied from
 
 > `npm -v`
 
+### Install the packages:
+
+Once feature 001 has added `package.json`.
+
+> `npm ci`
+
 ## uv and Spec Kit
 
 Spec Kit manages feature requirements. It is installed with uv.
@@ -106,4 +112,12 @@ Only for diagrams in `doc/uml/`, of which this repo has none yet. Needs Java.
 ## Higgsfield
 
 Front-end applications may use Higgsfield skills to create images and videos with AI.
-Install them with `install-higgsfield.sh` from `andexor-net-website`.
+To install them, once feature 001 has added `package.json`,
+
+> Run `install-higgsfield.sh`
+
+## exiftool
+
+Used to read and remove the metadata of images added to the app.
+
+> Run `sudo apt-get -y install libimage-exiftool-perl`

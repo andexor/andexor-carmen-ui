@@ -16,7 +16,6 @@ Needed before the pull request of feature 001 can pass. The token is the one in 
 
 - [ ] `gh secret set FONTAWESOME_PACKAGE_TOKEN --repo andexor/andexor-carmen-ui`
 - [ ] `gh secret set FONTAWESOME_PACKAGE_TOKEN --repo andexor/andexor-carmen-ui --app dependabot`
-- [ ] Copy that `.npmrc` to the root of this repo, for local installs (it is git-ignored): `cp ../andexor-net-website/.npmrc .`
 
 ### Cloudflare: this repo's API token
 
@@ -44,10 +43,11 @@ The UI holds no API key. The Claude and TypeSafe keys are in Cloudflare Secrets 
 | `CLOUDFLARE_API_TOKEN` | GitHub secrets, Actions and Dependabot | Present (checked 2026-12-04) |
 | `CLOUDFLARE_ACCOUNT_ID` | GitHub secrets, Actions and Dependabot | Present (checked 2026-12-04) |
 | `ACCESS_CLIENT_ID`, `ACCESS_CLIENT_SECRET` | GitHub secrets, Actions and Dependabot; `.env` locally | In GitHub (checked 2026-12-04); `.env` to do |
-| `FONTAWESOME_PACKAGE_TOKEN` | GitHub secrets, Actions and Dependabot; `.npmrc` locally | To do |
+| `FONTAWESOME_PACKAGE_TOKEN` | GitHub secrets, Actions and Dependabot; `.npmrc` locally | `.npmrc` present; GitHub to do |
 
 ## Done
 
+- [x] (2026-12-04) This machine: `.npmrc` for the Font Awesome registry is in the root of this repo.
 - [x] (2026-12-04) Domain Name System (DNS): proxied `AAAA carmen` and `AAAA carmen-preview` exist.
 - [x] (2026-12-04) Cloudflare Access applications `carmen` and `carmen-preview` exist.
 - [x] (2026-12-04) GitHub: the ruleset `andexor-default-ruleset` is active and requires the check `Preview and smoke test`; secret scanning, push protection, Dependabot security updates, and private vulnerability reporting are on.
