@@ -29,8 +29,9 @@ Author: Ed Jenkins <ed@andexor.net>
 
 ## Requirements
 
-- **FR-001**: The screen lists `GET /imports`, paged, and opens one with `GET /imports/{import_id}` for its state, duplicates, errors, and undo.
-- **FR-002**: An item with no `finished_at` is shown as not finished.
+- **FR-001**: The screen lists `GET /imports`, paged, and opens one with `GET /imports/{import_id}` for its duplicates, errors, and undo.
+- **FR-002**: Each item shows its `status` without being opened: a yellow indicator for `RUNNING`, red for `FAILED`, and green for `DONE`. Each indicator also has its own icon and the label of the code from `GET /srt`, so color is never the only signal. A done import with rows that failed shows their count beside the indicator.
+- **FR-004**: While an item is `RUNNING`, the list is read again, backing off, and not while the screen is hidden.
 - **FR-003**: This replaces the sentence of PRD 5.10 that there is no list to find a lost import in.
 
 ## How this breaks
@@ -39,4 +40,5 @@ Author: Ed Jenkins <ed@andexor.net>
 |-----------------|----------------------|
 | The read fails | The screen says so with the `request_id` and offers to try again; it never shows a failed read as an empty result |
 | The field is missing, because the API is older than this feature | The type check against the generated contract fails the build, so it is not deployed |
+| A status the screen does not know | It shows the code's label with a neutral indicator |
 | Two imports of the same file | Both are listed with their times; the person decides, and the UI never picks one |
