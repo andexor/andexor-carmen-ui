@@ -1,0 +1,74 @@
+<!--
+SPDX-License-Identifier: Apache-2.0
+Copyright 2026 Andexor Network, Inc.
+Author: Ed Jenkins <ed@andexor.net>
+-->
+
+# Feature Specification: Filters in the left navigation, and the Fit and Need grid
+
+**Feature Branch**: `25-filters-and-grid`
+
+**Created**: 2026-12-05
+
+**Status**: Accepted. Built from backlog features 001 and 004 on; there is no app yet.
+
+**Input**: Issue #25, and Ed, 2026-12-05, on the mock-up (https://claude.ai/artifact/FwLAnaNqkCuDfjKapCUxUA). Needs andexor/andexor-carmen-api#231 (filters, counts, Skip reason) and andexor/andexor-carmen-api#232 (pending scores). This changes PRD 5.2 (stage tabs, the grid) and PRD 3.2 (what the left navigation holds); where they differ, this spec governs. The mock-up shows the arrangement with made-up companies.
+
+## User Scenarios & Testing
+
+### User Story 1 - Filters as on microcenter.com (Priority: P1)
+
+1. **Given** the Companies screen, before any search,
+   **Then** the left navigation already holds the applied filters and every filter group.
+2. **When** a person ticks an option,
+   **Then** the results, the counts, and a chip for it appear at once, with no submit button.
+3. **When** a person removes a chip, or chooses "Clear all",
+   **Then** that filter, or every filter and the search text, is removed at once.
+
+### User Story 2 - The grid says who to call (Priority: P1)
+
+1. **Given** the grid view,
+   **Then** beside it the same companies are listed under REACH OUT, MAYBE, and SKIP, each with "Need: XX, Fit: YY".
+2. **When** a person selects a dot, a name on the grid, or a name in the list,
+   **Then** the company opens.
+3. **Given** a company under SKIP,
+   **Then** the one question that counts most for it is written below its name, with its answer.
+
+## Requirements
+
+### Filters (every list screen that has filters)
+
+- **FR-001**: Filters are in the left navigation, below the screen links. At their top are the applied filters as chips, each removable, and "Clear all". With none applied it reads "None".
+- **FR-002**: A change applies at once. Several options of one group widen the result; the groups together narrow it. The search text is a chip too.
+- **FR-003**: Every option shows how many companies it would match. An option with none stays visible, dimmed, with "(0)".
+- **FR-004**: On Companies the groups are Stage, Recommendation, Source, Service needed, Owner ("Mine"), and Archived. Stage tabs are removed.
+- **FR-005**: Ticking a filter never opens a record by itself, also when one result is left. A submitted search does (`specs/022-search/spec.md`).
+- **FR-006**: The filters are saved with the view (`specs/023-saved-views/spec.md`).
+- **FR-007**: Below 1200 px the filters are in a panel that a button "Filters (n)" opens, n being the number applied. The chips stay visible above the results.
+- **FR-008**: A choice between views is one joined toggle, each part with an icon left of its text: Table and Grid.
+- **FR-009**: The screen uses the dark surfaces of PRD 3.1.
+
+### Grid
+
+- **FR-010**: Dots and their names both open the company. Companies on one spot show their number and open a list of names.
+- **FR-011**: Hover or keyboard focus on a dot shows "Need: XX, Fit: YY" and marks the company in the list, and the other way round.
+- **FR-012**: There is no key. The list has the headings REACH OUT, MAYBE, and SKIP, each with its dot color and count, "None" when empty. Within a heading: Need from high to low, then Fit, then name.
+- **FR-013**: A company without both Fit and Need is neither shown nor mentioned in the grid view, and the grid view's counts are of the companies shown. The table view lists it.
+- **FR-014**: A company that is MAYBE only because confidence is low says "low confidence" in the list.
+- **FR-015**: Under SKIP, the main reason comes from the API, which computes it from the rubric. When there is none, no line is shown.
+- **FR-016**: The grid reads again when the screen regains focus, and every 60 seconds while it is visible, so that scores that were pending appear without a reload.
+- **FR-017**: The grid loads every page, or says that it is partial.
+
+## How this breaks
+
+| What goes wrong | What happens |
+|-----------------|--------------|
+| A slow answer to an earlier filter arrives late | It is dropped; only the latest is shown |
+| A read fails | The last results stay, marked as out of date, with the request id; never "no companies" |
+| A saved filter names an option that no longer exists | It is dropped, and the screen says so |
+| A refresh fails | The grid stays as it was and says when it was last read |
+| A company's name is long, or two dots are close | Names never cover a dot; the list always has the full name |
+
+## Success Criteria
+
+- **SC-001**: A Playwright journey ticks two filters, removes one by its chip, clears all, and opens a company from the grid and from the list, by pointer and by keyboard.
