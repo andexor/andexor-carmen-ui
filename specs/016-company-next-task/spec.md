@@ -32,6 +32,7 @@ Author: Ed Jenkins <ed@andexor.net>
 - **FR-001**: The table and the cards show `next_task` (title and due date, overdue marked) and `last_activity_at`.
 - **FR-002**: The list is read once: no call is made per row.
 - **FR-003**: The list cannot be sorted by either, and offers no such sort.
+- **FR-004**: `last_activity_at` is the time of the latest entry of any kind on the company's timeline, also one Carmen wrote. An entry dated ahead does not count until its time.
 
 ## How this breaks
 
