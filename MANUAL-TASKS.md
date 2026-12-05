@@ -14,8 +14,8 @@ Setup steps that a person must do. Mark a step `[x]` with the date when it is fi
 
 Needed before the pull request of feature 001 can pass. The token is the one in the `.npmrc` of `andexor-net-website` (after `_authToken=`). `gh` asks for the value, so it stays out of the shell history.
 
-- [ ] `gh secret set FONTAWESOME_PACKAGE_TOKEN --repo andexor/andexor-carmen-ui`
-- [ ] `gh secret set FONTAWESOME_PACKAGE_TOKEN --repo andexor/andexor-carmen-ui --app dependabot`
+- [x] (2026-12-05) `gh secret set FONTAWESOME_PACKAGE_TOKEN --repo andexor/andexor-carmen-ui`
+- [x] (2026-12-05) `gh secret set FONTAWESOME_PACKAGE_TOKEN --repo andexor/andexor-carmen-ui --app dependabot`
 
 ### Cloudflare: this repo's API token
 
@@ -43,7 +43,7 @@ The UI holds no API key. The Claude and TypeSafe keys are in Cloudflare Secrets 
 | `CLOUDFLARE_API_TOKEN` | GitHub secrets, Actions and Dependabot | Present (checked 2026-12-04) |
 | `CLOUDFLARE_ACCOUNT_ID` | GitHub secrets, Actions and Dependabot | Present (checked 2026-12-04) |
 | `ACCESS_CLIENT_ID`, `ACCESS_CLIENT_SECRET` | GitHub secrets, Actions and Dependabot; `.env` locally | In GitHub (checked 2026-12-04); `.env` to do |
-| `FONTAWESOME_PACKAGE_TOKEN` | GitHub secrets, Actions and Dependabot; `.npmrc` locally | `.npmrc` present; GitHub to do |
+| `FONTAWESOME_PACKAGE_TOKEN` | GitHub secrets, Actions and Dependabot; `.npmrc` locally | Present in both; `.npmrc` present (checked 2026-12-05) |
 
 ## Done
 
