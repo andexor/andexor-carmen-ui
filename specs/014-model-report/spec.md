@@ -36,13 +36,13 @@ Author: Ed Jenkins <ed@andexor.net>
 ## Requirements
 
 - **FR-001**: The screen "Model report" has its own place in the navigation and is open to every role. It is not part of Settings, which is for `ADMIN`. The statistics per model of PRD 5.11 stay where they are.
-- **FR-002**: The view "Counts" reads `GET /api/v1/reports/models`. It has the sections "Strong evidence", "Weak evidence", "Not sure", and "Evidence not rated", each grouped by question and then answer, with for each model the number of findings and of companies. Weak evidence separates what is in the scores from what was left out (`counted`). A null answer shows as "No answer shown".
-- **FR-003**: The view "Findings" reads `GET /api/v1/reports/models/findings`, newest first, a page at a time. Each finding shows the model, the question as asked, the kind, whether it is in the scores, the answer, the numbers when there are any, the day, the run's rating, and the explanation.
+- **FR-002**: The view "Counts" reads `GET /api/v1/reports/models`. It has the sections "Strong evidence", "Weak evidence", "Not sure", and "Evidence not rated", each grouped by question and then answer, with for each model the number of findings and of companies. Weak evidence separates what is in the scores from what was left out (`counted`). Every section is shown, also an empty one, with "0 of 0" and "None". A null answer shows as "No answer shown".
+- **FR-003**: The view "Findings" reads `GET /api/v1/reports/models/findings`, newest first, a page at a time. Each finding shows the model, the question as asked, the kind, whether it is in the scores, the answer, the probability and evidence numbers, the day, the run's rating, and the explanation. A field with no value says "None". The list shows its counts, such as "1-10 of 132" (spec 021).
 - **FR-004**: Each kind of finding shows what it means where it appears (API spec 072, note 2), with an icon and a word, never color alone.
 - **FR-005**: Both views filter by model, question, kind, and a first and last day. A relative date is turned into a date on the screen before it is sent. The filters and the view are in the address, so a view can be returned to.
 - **FR-006**: "Findings" says above the list: "Names and addresses are removed automatically. The text can still point to a company. Do not share it outside Carmen." No finding links to a company or a run.
 - **FR-007**: The explanation is shown as plain text, with no links made from it.
-- **FR-008**: Each view has its own states for loading, no findings, and a failed read with a way to try again. A failure of one does not empty the other.
+- **FR-008**: Each view has its own states for loading, no findings ("None"), and a failed read with a way to try again. A failure of one does not empty the other.
 
 ## How this breaks
 
