@@ -43,9 +43,6 @@ Thumbs.db
 # Logs
 *.log
 
-# Claude Code
-.claude/
-
 # License file for FontAwesome Pro icons
 .npmrc
 
@@ -55,3 +52,9 @@ Thumbs.db
 # Wrangler
 .wrangler/
 .dev.vars*
+
+# Claude
+.claude/
+
+# Downloaded tools, never committed (the PlantUML jar from install-plantuml.sh)
+.tools/
