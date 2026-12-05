@@ -33,13 +33,17 @@ Author: Ed Jenkins <ed@andexor.net>
 - **FR-002**: Each item shows its `status` without being opened: a yellow indicator for `RUNNING`, red for `FAILED`, and green for `DONE`. Each indicator also has its own icon and the label of the code from `GET /srt`, so color is never the only signal.
 - **FR-003**: While an item is `RUNNING`, the list is read again, backing off, and not while the screen is hidden.
 - **FR-004**: This replaces the sentence of PRD 5.10 that there is no list to find a lost import in.
-- **FR-005**: Each item, listed or opened, shows its counts as sentences, each on its own line, for example:
+- **FR-005**: Each item, listed or opened, shows its counts as sentences, each on its own line.
+
+  Every line is always shown, also with a count of 0:
 
   33 rows successfully imported.<br/>
   7 rows failed.<br/>
+  0 rows were duplicates.<br/>
+  0 rows were not processed.<br/>
   40 rows total.
 
-  They are `created_count`, `error_count`, and `row_count`, and a count of 1 says "row". Duplicates add the line "2 rows were duplicates." before the total, and rows that no count holds add "5 rows not processed yet." while the import is `RUNNING`, or "5 rows were not processed." when it has `FAILED`, so the lines always add up to the total. Those two lines appear only when their count is above 0.
+  They are `created_count`, `error_count`, `duplicate_count`, the rows that no count holds, and `row_count`, so the lines add up to the total. A count of 1 says "row". While the import is `RUNNING`, the fourth line says "5 rows not processed yet."
 
 ## How this breaks
 
