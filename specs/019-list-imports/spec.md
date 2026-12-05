@@ -31,8 +31,8 @@ Author: Ed Jenkins <ed@andexor.net>
 
 - **FR-001**: The screen lists `GET /imports`, paged, and opens one with `GET /imports/{import_id}` for its duplicates, errors, and undo.
 - **FR-002**: Each item shows its `status` without being opened: a yellow indicator for `RUNNING`, red for `FAILED`, and green for `DONE`. Each indicator also has its own icon and the label of the code from `GET /srt`, so color is never the only signal. A done import with rows that failed shows their count beside the indicator.
-- **FR-004**: While an item is `RUNNING`, the list is read again, backing off, and not while the screen is hidden.
-- **FR-003**: This replaces the sentence of PRD 5.10 that there is no list to find a lost import in.
+- **FR-003**: While an item is `RUNNING`, the list is read again, backing off, and not while the screen is hidden.
+- **FR-004**: This replaces the sentence of PRD 5.10 that there is no list to find a lost import in.
 
 ## How this breaks
 
