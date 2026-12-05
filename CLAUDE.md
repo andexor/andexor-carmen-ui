@@ -28,6 +28,7 @@ The conventions in `andexor-glimpse-main/CLAUDE.md` apply here unchanged: naming
 ## Working in this repo
 
 - Show everything, and say how much (Ed, 2026-12-05, `specs/021-lists-and-empty-sections/spec.md`): every list shows its range and total ("1-10 of 132"), 10 rows a page under 768 px and 100 above, with no page size selector; no section is hidden or collapsed because it is empty, and it says "None". Never leave a person to guess whether something is missing. Design the answer to the next question into the screen.
+- A search with one result opens it (Ed, 2026-12-05, `specs/022-search/spec.md`): every search and lookup in the app. A result list appears only for none or more than one.
 - Node.js and npm; Next.js static export; Prettier with 4 spaces; Vitest and Playwright.
 - Cloudflare: Wrangler for what a `wrangler.jsonc` project does, the `cf` CLI for everything else.
 - Verify Cloudflare and GitHub state with read-only calls before the first write.
