@@ -6,8 +6,8 @@ Author: Ed Jenkins <ed@andexor.net>
 
 # PRD: Andexor Carmen UI
 
-Status: DRAFT 1.0
-Date: 2026-12-04
+Status: 1.0, frozen 2026-12-05
+Date: 2026-12-05
 
 This is the Product Requirements Document (PRD) of `andexor-carmen-ui`. It seeds the first requirements into Spec Kit and is frozen after its first commit: a later requirement, and any change to what it says, is a Spec Kit specification in `specs/`, and where a specification and this document differ, the specification governs.
 
