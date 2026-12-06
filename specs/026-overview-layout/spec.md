@@ -10,7 +10,7 @@ Author: Ed Jenkins <ed@andexor.net>
 
 **Created**: 2026-12-06
 
-**Status**: Draft. Proposed for Ed's review on the mock-up (https://claude.ai/artifact/FwLAnaNqkCuDfjKapCUxUA), where "Overview layout" switches between this and a compact list.
+**Status**: Draft. Proposed for Ed's review on the mock-up (https://claude.ai/artifact/FwLAnaNqkCuDfjKapCUxUA), which shows only this layout; Ed chose it and dropped the compact list.
 
 **Input**: Issue #28, and Ed, 2026-12-06: the compact list of fields and lines is nice but reminiscent of Salesforce; make it more fun while still somewhat compact. This changes the Overview of PRD 5.3.
 
@@ -18,21 +18,21 @@ Author: Ed Jenkins <ed@andexor.net>
 
 ### User Story 1 - Filling in a company is quick and pleasant (Priority: P1)
 
-1. **Given** a company with empty fields,
-   **When** a person chooses "Fill the next blank",
-   **Then** the next empty field is scrolled to and focused, and the profile count rises when it is saved.
-2. **Given** a field,
-   **Then** a person types in it where it stands; there is no edit mode and no Save button.
+1. **Given** a field, **Then** a person types in it where it stands; there is no edit mode and no Save button, and an empty field looks and behaves like a filled one.
+2. **Given** a website, a phone, an email, or a LinkedIn address, **When** a person chooses its button, **Then** the site opens in a new tab, the phone dialer opens, or a new email opens.
+3. **Given** an address, **When** a person chooses "Map", **Then** Google Maps opens in a new tab, searching for it.
 
 ## Requirements
 
-- **FR-001**: At the top, a card with the company's initials, its summary, "Profile: 13 of 16 filled" with a bar, and "Fill the next blank", or "Profile complete". The bar is used because this count has a real maximum.
-- **FR-002**: Fields are in four tiles, each with its own color and icon: "Reach them" (website, phone, email, each with its action), "Find them" (address, with a map link), "Know them" (name, industry, NAICS code, employees, meeting mode), and "Our story" (stage, source, owner, source reference, disqualified reason).
-- **FR-003**: Stage is a path from Lead to Former, with Disqualified apart. A choice of few values (meeting mode, source, owner) is a joined group of buttons. With more values than fit, it is a select.
-- **FR-004**: Every field keeps a visible label. An empty field has a dashed outline and invites input.
-- **FR-005**: Domain, created, and updated are one labelled line below the tiles.
-- **FR-006**: A field saves when a person leaves it or presses Enter, sends only itself, and shows that it was saved. Escape restores it.
-- **FR-007**: The tiles are one column on phones.
+- **FR-001**: There is no summary card, progress bar, or "fill the next blank". Overview starts with its tiles.
+- **FR-002**: Fields are in four tiles, each with its own color and icon, two to a row where the width allows and one on phones: "Reach them", "Find them", "Know them", and "Our story". "Our story" is arranged as a stack (stage path first, then source, owner, source reference, disqualified reason) so that it does not need the width of a fourth column.
+- **FR-003**: "Reach them" is a grid: each row is a label, a field, and a button, every field of the same width and every button of the same width. Website ("Visit"), phone ("Call"), email ("Write"), and the company's LinkedIn address ("Visit") open in a new tab where they leave the app. A button of an empty field is disabled; the field itself is not marked.
+- **FR-004**: "Find them" has street, city, state, ZIP code, and country. "Map" is a button on the same line as the heading, to its right.
+- **FR-005**: "Know them" has name, industry, NAICS code, employees, and meeting mode. Meeting mode is a set of checkboxes (in person, video, phone), any number of which may be checked.
+- **FR-006**: Stage is a path from Lead to Former, with Disqualified apart. A choice of one of few values (source, owner) is a joined group of buttons. With more values than fit, it is a select.
+- **FR-007**: Every field keeps a visible label. An empty field looks and behaves as a filled one, with no dashed outline. A text field filled in by the browser keeps the dark background.
+- **FR-008**: Domain, created, and updated are one labelled line below the tiles.
+- **FR-009**: A field saves when a person leaves it or presses Enter, sends only itself, and shows nothing when it succeeds. Escape restores it.
 
 ## How this breaks
 
@@ -46,4 +46,4 @@ Author: Ed Jenkins <ed@andexor.net>
 
 ## Success Criteria
 
-- **SC-001**: A Playwright journey fills two blanks from the button, changes the stage on the path, and finds both after a reload, on a desktop and a phone width.
+- **SC-001**: A Playwright journey fills two blanks, checks two meeting modes, changes the stage on the path, and finds all after a reload, on a desktop and a phone width.
