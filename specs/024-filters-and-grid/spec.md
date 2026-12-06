@@ -27,12 +27,23 @@ Author: Ed Jenkins <ed@andexor.net>
 
 ### User Story 2 - The grid says who to call (Priority: P1)
 
-1. **Given** the grid view,
+1. **Given** a person who has chosen no view,
+   **Then** the grid view opens.
+2. **Given** the grid view,
    **Then** beside it the same companies are listed under REACH OUT, MAYBE, and SKIP, each with "Need: XX, Fit: YY".
-2. **When** a person selects a dot, a name on the grid, or a name in the list,
+3. **When** a person selects a dot, a name on the grid, or a name in the list,
    **Then** the company opens.
-3. **Given** a company under SKIP,
+4. **Given** a company under SKIP,
    **Then** the one question that counts most for it is written below its name, with its answer.
+
+### User Story 3 - The table sorts the way I left it (Priority: P1)
+
+1. **Given** the table view,
+   **When** a person selects a column heading,
+   **Then** the table sorts by it, a second selection reverses it, and a triangle in that heading shows which column and which direction.
+2. **Given** a chosen sort,
+   **When** the screen is opened again, on any device,
+   **Then** the table is sorted the same way.
 
 ## Requirements
 
@@ -40,24 +51,38 @@ Author: Ed Jenkins <ed@andexor.net>
 
 - **FR-001**: Filters are in the left navigation, below the screen links. At their top are the applied filters as chips, each removable, and "Clear all". With none applied it reads "None".
 - **FR-002**: A change applies at once. Several options of one group widen the result; the groups together narrow it. The search text is a chip too.
-- **FR-003**: Every option shows how many companies it would match. An option with none stays visible, dimmed, with "(0)".
-- **FR-004**: On Companies the groups are Stage, Recommendation, Source, Service needed, Owner ("Mine"), and Archived. Stage tabs are removed.
+- **FR-003**: Every option shows how many companies it would match. The count is a bare number, without parentheses, also in other headings. An option with none stays visible, dimmed, with 0.
+- **FR-004**: On Companies the groups are City and state, ZIP code, Stage, Recommendation, Source, Service needed, Owner ("Mine"), and Archived. Stage tabs are removed. City and state, and ZIP code, show the five options with the most companies and every ticked one, then "Show all n".
 - **FR-005**: Ticking a filter never opens a record by itself, also when one result is left. A submitted search does (`specs/022-search/spec.md`).
 - **FR-006**: The filters are saved with the view (`specs/023-saved-views/spec.md`).
 - **FR-007**: Below 1200 px the filters are in a panel that a button "Filters (n)" opens, n being the number applied. The chips stay visible above the results.
-- **FR-008**: A choice between views is one joined toggle, each part with an icon left of its text: Table and Grid.
+- **FR-008**: A choice between views is one joined toggle, each part with an icon left of its text: Grid, then Table. Grid is the default.
 - **FR-009**: The screen uses the dark surfaces of PRD 3.1.
+- **FR-018**: One reusable component draws every section heading of the filters, the grid's list, and the company screen: a silver rule with a silver tab hanging from it, its bottom right corner curved, large dark text, and an optional count at its end. The text is real text, never part of an image.
+- **FR-019**: The left navigation is as wide as the brand needs, and never narrower than 224 px. Filter text does not widen it.
+- **FR-020**: Companies has no eyebrow above its title, and the filter headings are not eyebrows. This changes PRD 3.1 for these.
+
+### Table
+
+- **FR-021**: The columns are Name, City and state, ZIP code, Stage, Need, Fit, Recommendation, Next task, and Last activity. Every heading sorts the whole result, not only the page shown.
+- **FR-022**: The heading in use shows a triangle: up for ascending, down for descending. Assistive technology is told the same (`aria-sort`). A first selection sorts text and dates of tasks ascending, and scores, recommendation, and last activity descending. Empty values come last in either direction.
+- **FR-023**: Each change of sort is saved at once with the view (`specs/023-saved-views/spec.md`).
+- **FR-024**: Table headings are in `blue-50`.
 
 ### Grid
 
 - **FR-010**: Dots and their names both open the company. Companies on one spot show their number and open a list of names.
-- **FR-011**: Hover or keyboard focus on a dot shows "Need: XX, Fit: YY" and marks the company in the list, and the other way round.
+- **FR-011**: Hover or keyboard focus on a dot shows, with its left edge at the left edge of the company's name and below it, "Need: XX, Fit: YY" and marks the company in the list, and the other way round.
 - **FR-012**: There is no key. The list has the headings REACH OUT, MAYBE, and SKIP, each with its dot color and count, "None" when empty. Within a heading: Need from high to low, then Fit, then name.
 - **FR-013**: A company without both Fit and Need is neither shown nor mentioned in the grid view, and the grid view's counts are of the companies shown. The table view lists it.
 - **FR-014**: A company that is MAYBE only because confidence is low says "low confidence" in the list.
 - **FR-015**: Under SKIP, the main reason comes from the API, which computes it from the rubric. When there is none, no line is shown.
 - **FR-016**: The grid reads again when the screen regains focus, and every 60 seconds while it is visible, so that scores that were pending appear without a reload.
 - **FR-017**: The grid loads every page, or says that it is partial.
+
+## Not in this feature
+
+- A search of the area around a city or a ZIP code (geofencing). Ed wants it later.
 
 ## How this breaks
 
@@ -66,6 +91,8 @@ Author: Ed Jenkins <ed@andexor.net>
 | A slow answer to an earlier filter arrives late | It is dropped; only the latest is shown |
 | A read fails | The last results stay, marked as out of date, with the request id; never "no companies" |
 | A saved filter names an option that no longer exists | It is dropped, and the screen says so |
+| A company has no city or ZIP code | It matches no option of that group, and sorts last |
+| A new sort cannot be saved | The table is sorted all the same, and the screen says the choice was not saved |
 | A refresh fails | The grid stays as it was and says when it was last read |
 | A company's name is long, or two dots are close | Names never cover a dot; the list always has the full name |
 
