@@ -25,14 +25,14 @@ Author: Ed Jenkins <ed@andexor.net>
 ## Requirements
 
 - **FR-001**: There is no summary card, progress bar, or "fill the next blank". Overview starts with its tiles.
-- **FR-002**: Fields are in four tiles, each with its own color and icon, two to a row where the width allows and one on phones: "Reach them", "Find them", "Know them", and "Our story". "Our story" is arranged as a stack (stage path first, then source, owner, source reference, disqualified reason) so that it does not need the width of a fourth column.
-- **FR-003**: "Reach them" is a grid: each row is a label, a field, and a button, every field of the same width and every button of the same width. Website ("Visit"), phone ("Call"), email ("Write"), and the company's LinkedIn address ("Visit") open in a new tab where they leave the app. A button of an empty field is disabled; the field itself is not marked.
-- **FR-004**: "Find them" has street, city, state, ZIP code, and country. "Map" is a button on the same line as the heading, to its right.
-- **FR-005**: "Know them" has name, industry, NAICS code, employees, and meeting mode. Meeting mode is a set of checkboxes (in person, video, phone), any number of which may be checked.
+- **FR-002**: Fields are in four tiles, each with its own color and icon, two to a row where the width allows and one on phones: "Reach Them", "Find Them", "Know Them", and "Our Story". "Our Story" is arranged as a stack (stage path first, then source, owner, source reference, disqualified reason) so that it does not need the width of a fourth column.
+- **FR-003**: "Reach Them" is a grid: each row is a label, a field, and a button, every field of the same width and every button of the same width. Website ("Visit"), phone ("Call"), email ("Email"), and the company's LinkedIn address ("Visit") open in a new tab where they leave the app. A button of an empty field is disabled; the field itself is not marked.
+- **FR-004**: "Find Them" has street, city, state, ZIP code, and country. "Map" is a button on the same line as the heading, to its right.
+- **FR-005**: "Know Them" has name, industry, NAICS code, employees, geographic scale, and meeting mode. Geographic scale is a joined group of buttons: Local, Regional, National, International, Unknown (spec 027 FR-013). Meeting mode is a set of checkboxes (in person, video, phone) arranged vertically, any number of which may be checked.
 - **FR-006**: Stage is a path from Lead to Former, with Disqualified apart. A choice of one of few values (source, owner) is a joined group of buttons. With more values than fit, it is a select.
 - **FR-007**: Every field keeps a visible label. An empty field looks and behaves as a filled one, with no dashed outline. A text field filled in by the browser keeps the dark background.
 - **FR-008**: Domain, created, and updated are one labelled line below the tiles.
-- **FR-009**: A field saves when a person leaves it or presses Enter, sends only itself, and shows nothing when it succeeds. Escape restores it.
+- **FR-009**: A field saves when a person leaves it, presses Enter, or stops typing for 2 seconds, sends only itself, and shows nothing when it succeeds. Escape restores it.
 
 ## How this breaks
 
