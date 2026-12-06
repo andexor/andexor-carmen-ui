@@ -33,7 +33,7 @@ Author: Ed Jenkins <ed@andexor.net>
 ### User Story 3 - Tasks as a TODO list (Priority: P1)
 
 1. **Given** the next task panel,
-   **When** a person chooses "Add a task",
+   **When** a person chooses "Add task",
    **Then** the same form opens as from the Tasks section.
 2. **Given** a task,
    **When** a person selects its text,
@@ -43,38 +43,47 @@ Author: Ed Jenkins <ed@andexor.net>
 
 ### Company screen
 
-- **FR-001**: The header holds the name, website, city and ZIP code, a select labelled "Stage", Need, Fit, the recommendation, and "Research and score again".
-- **FR-002**: The note box is always visible and labelled "Notes".
-- **FR-003**: The sections are on one page, not tabs, also on phones. Contacts is a section of its own, not part of Overview.
-- **FR-004**: The next task panel has "Add a task". It opens the task form of the Tasks section.
-- **FR-005**: Tasks has the sub-sections TODO and Completed, each with its count, and "None" when empty.
-- **FR-006**: "Need by service" lists only the services where a need was found: a service with at least one need question answered No, with those questions and their answers, worded as the rubric words them. With no scores, or no need found, it says "None". It has no meter, bar, or percentage, and no "not looked at". This replaces the per-service Need bars of PRD 5.3.
-- **FR-007**: Research and scoring covers every offered service, so that a scored company has no service that was not evaluated (needs the API).
+- **FR-001**: The header, left to right, has the company logo and four lines: business name, city, state, and ZIP code, website, and a select labelled "Stage". Then Need and Fit (each label above its value), the recommendation, and a "Rescore" button.
+- **FR-002**: The logo is the icon of the company's website when it has one, and the company's initials when it has not. The API finds the icon, keeps it, and serves it from the app's own host, so that a browser never calls a company's site.
+- **FR-003**: The note box is always visible. Its label is only for assistive technology (no visible label). "Add note" is to the right of the box, on the same line, centered vertically against it.
+- **FR-004**: The sections are on one page, not tabs, also on phones. Contacts is a section of its own, not part of Overview. Overview has no profile summary, progress bar, or "fill the next blank": nothing on the page is a game.
+- **FR-005**: The next task panel has "Add task". It opens the task form of the Tasks section.
+- **FR-006**: Tasks has the sub-sections TODO and Completed, each with its count, and "None" when empty.
+- **FR-007**: "Need by service" lists only the services where a need was found: a service with at least one need question answered No, with those questions and their answers, worded as the rubric words them. With no scores, or no need found, it says "None". It has no meter, bar, or percentage, and no "not looked at". This replaces the per-service Need bars of PRD 5.3.
+- **FR-008**: Research and scoring covers every offered service, so that a scored company has no service that was not evaluated (needs the API).
+- **FR-009**: A change to a value is saved when the field loses focus, with no toast and no other message. A failure to save is the one case that says something, with the request id. Escape puts the saved value back.
+- **FR-010**: Every contact can be edited (name, title, email, phone, LinkedIn profile, primary) in the same form that adds one. A company and a contact each have a LinkedIn profile address.
+- **FR-011**: The Timeline section has no count, and its columns are date, type, text, in that order.
+- **FR-012**: The Scoring section: the legend of the chart is at the bottom right. The horizontal scale of the chart follows "Compare with": its first day is the start of the chosen period and its last day is today. The reports are a table, oldest first, with the columns date, recommendation, Need, Fit, model, cost, and what we saw. The table shows the 4 newest reports ("Show all" shows every one).
+- **FR-013**: When the recommendation of a report differs from the report before it, the table shows one question between the two: "What happened between 11/30/2025 and 03/14/2026 that moved the recommendation from MAYBE to REACH OUT?", with an "Answer" button. Where the question is stored is open (see the issue for the questions feature).
 
 ### Every screen
 
-- **FR-008**: The recommendation is the Badge component of the Andexor Network Design System wherever it appears: REACH OUT in the tone `success`, MAYBE in `warning`, SKIP in `danger`, with the design system's background and text pairs. The dots, quadrants, and list headings of the grid use the same three color groups.
-- **FR-009**: Every field has a visible label. A placeholder is not a label. A checkbox or radio button has its text as its label, so that selecting the text toggles it.
-- **FR-010**: A phone number is shown as XXX-XXX-XXXX, never with parentheses or spaces. A number that is not a 10 digit North American number (with or without a leading 1) is shown as it was entered.
-- **FR-011**: A list that fits on one page reads "Runs: 4", or "Runs: 0" with "None". A paged list reads "Runs: 11-20 of 132". Headings and navigation that carry a count show the bare number.
-- **FR-012**: Body text is at least 17 px, and no text is smaller than 14 px.
-- **FR-013**: The silver heading of `specs/024-filters-and-grid/spec.md` FR-018 is only as wide as its text and count need.
-- **FR-014**: The brand is the Andexor logo (`logo-gold.svg`, as on `andexor-net-website`) with "Andexor Carmen". Its alternative text is "Andexor Network logo".
+- **FR-014**: The recommendation is the Badge component of the Andexor Network Design System wherever it appears: REACH OUT in the tone `success`, MAYBE in `warning`, SKIP in `danger`, with the design system's background and text pairs. The dots, quadrants, and list headings of the grid use the same three color groups.
+- **FR-015**: Every field has a visible label. A placeholder is not a label. A search box may hide its label visually, but never from assistive technology. A checkbox or radio button has its text as its label, so that selecting the text toggles it. A set of choices where several may apply (for example meeting mode) is a set of checkboxes, never a single choice.
+- **FR-016**: A phone number is shown as XXX-XXX-XXXX, never with parentheses or spaces. A number that is not a 10 digit North American number (with or without a leading 1) is shown as it was entered.
+- **FR-017**: A list that fits on one page reads "Runs: 4", or "Runs: 0" with "None". A paged list reads "Runs: 11-20 of 132". Headings and navigation that carry a count show the bare number.
+- **FR-018**: Body text is 18 px. Legends are 14 px. No text is smaller than 14 px, and every font size is an even number of pixels.
+- **FR-019**: Every section heading is the same element, `h2` with one class, in the left filters, the cards at the right, and the sections of the page, so that a change to it is one change. It is not a `legend`. In the main column it is only as wide as its text and count need; in the left filters it has the full width of its container, with no rule above it; in the cards at the right it has no rule above it. A card at the right has a 2 px border in `--blue-50`.
+- **FR-020**: The brand is the Andexor logo (`logo-gold.svg`, as on `andexor-net-website`) with "Andexor Carmen". Its alternative text is "Andexor Network logo".
+
+- **FR-021**: A button's text is a verb, or a verb and a noun, with no other words: "Add task", "Add note", "Rescore", "Show all", "Use result".
+- **FR-022**: In CSS, `font` is never written in its short form: `font-family`, `font-size`, `font-weight`, and `line-height` are separate properties. Headings, sub-headings, and legends use the Play font family. A text field filled in by the browser keeps the dark background of the other fields.
 
 ### Saved views
 
-- **FR-015**: Every view setting and every filter, the search text among them, is saved for the person in the database as it changes, and applied in every new session on any device. This replaces the exclusion of the search text in `specs/023-saved-views/spec.md` FR-002. The page number and the open record are still not saved.
-- **FR-016**: A restored search never opens a record by itself.
+- **FR-023**: Every view setting and every filter, the search text among them, is saved for the person in the database as it changes, and applied in every new session on any device. This replaces the exclusion of the search text in `specs/023-saved-views/spec.md` FR-002. The page number and the open record are still not saved.
+- **FR-024**: A restored search never opens a record by itself.
 
 ### No keyboard shortcuts
 
-- **FR-017**: The app has no keyboard shortcuts: no `n`, `/`, or `g` sequences, and no setting for them. This removes them from PRD 3.2 and 5.12 and from the `shell` view of `specs/023-saved-views/spec.md`. Tab, Enter, Space, and Escape still work on every control, as accessibility needs.
+- **FR-025**: The app has no keyboard shortcuts: no `n`, `/`, or `g` sequences, and no setting for them. This removes them from PRD 3.2 and 5.12 and from the `shell` view of `specs/023-saved-views/spec.md`. Tab, Enter, Space, and Escape still work on every control, as accessibility needs.
 
 ## How this breaks
 
 | What goes wrong | What happens |
 |-----------------|--------------|
-| A saved search hides a company a person expects | Its chip is at the top of the filters, and "Clear all" removes it |
+| A saved search hides a company a person expects | Its chip is at the top of the filters, and "Clear" removes it |
 | A saved view cannot be read or written | As in `specs/023-saved-views/spec.md` |
 | The task form is sent twice | The form is disabled while it sends; one task is made |
 | A task cannot be saved | The form keeps the text and says why, with the request id |
