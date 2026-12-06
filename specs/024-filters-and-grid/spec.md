@@ -52,7 +52,7 @@ Author: Ed Jenkins <ed@andexor.net>
 - **FR-001**: Filters are in the left navigation, below the screen links. At their top are the applied filters as chips, each removable, and "Clear". With none applied it reads "None".
 - **FR-002**: A change applies at once. Several options of one group widen the result; the groups together narrow it. The search text is a chip too.
 - **FR-003**: Every option shows how many companies it would match. The count is a bare number, without parentheses, also in other headings. An option with none stays visible, dimmed, with 0.
-- **FR-004**: On Companies the groups are Recommendation, Stage, City and state, ZIP code, Source, Service needed, Owner ("Mine"), and Archived. Stage tabs are removed. City and state, and ZIP code, show the five options with the most companies and every ticked one, then "Show all n".
+- **FR-004**: On Companies the groups are Recommendation, Stage, City and state, ZIP code, Source, Service needed, Geographic scale (Local, Regional, National, International, Unknown; spec 027 FR-013), Owner ("Mine"), and Archived. Stage tabs are removed. City and state, and ZIP code, show the five options with the most companies and every ticked one, then "Show all n".
 - **FR-025**: The search box has no visible label, but has an accessible one ("Search").
 - **FR-005**: Ticking a filter never opens a record by itself, also when one result is left. A submitted search does (`specs/022-search/spec.md`).
 - **FR-006**: The filters are saved with the view (`specs/023-saved-views/spec.md`).
@@ -80,6 +80,7 @@ Author: Ed Jenkins <ed@andexor.net>
 - **FR-015**: Under SKIP, the main reason comes from the API, which computes it from the rubric. When there is none, no line is shown.
 - **FR-016**: The grid reads again when the screen regains focus, and every 60 seconds while it is visible, so that scores that were pending appear without a reload.
 - **FR-017**: The grid loads every page, or says that it is partial.
+- **FR-026**: Companies that share a place on the grid are listed in one order everywhere: Need (highest first), then Fit (highest first), then name (A to Z). The tooltip of a place with several companies and the list in the right panel use the same order (Ed, 2026-12-06).
 
 ## Not in this feature
 
