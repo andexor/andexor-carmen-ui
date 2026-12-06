@@ -55,7 +55,7 @@ Author: Ed Jenkins <ed@andexor.net>
 - **FR-010**: Every contact can be edited (name, title, email, phone, LinkedIn profile, primary) in the same form that adds one. A company and a contact each have a LinkedIn profile address.
 - **FR-011**: The Timeline section has no count, and its columns are date, type, text, in that order.
 - **FR-012**: The Scoring section: the legend of the chart is at the bottom right. The horizontal scale of the chart follows "Compare with": its first day is the start of the chosen period and its last day is today. The reports are a table, oldest first, with the columns date, recommendation, Need, Fit, model, cost, and what we saw. The table shows the 4 newest reports ("Show all" shows every one).
-- **FR-013**: When the recommendation of a report differs from the report before it, the table shows one question between the two: "What happened between 11/30/2025 and 03/14/2026 that moved the recommendation from MAYBE to REACH OUT?", with an "Answer" button. Where the question is stored is open (see the issue for the questions feature).
+- **FR-013**: When the recommendation of a report differs from the report before it, the table shows one question between the two: "What happened between 11/30/2025 and 03/14/2026 that moved the recommendation from MAYBE to REACH OUT?", with an "Answer" button. The questions feature is `specs/028-questions/spec.md`.
 
 ### Every screen
 
