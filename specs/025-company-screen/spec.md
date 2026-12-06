@@ -44,7 +44,7 @@ Author: Ed Jenkins <ed@andexor.net>
 ### Company screen
 
 - **FR-001**: The header, left to right, has the company logo and four lines: business name, city, state, and ZIP code, website, and a select labelled "Stage". Then Need and Fit (each label above its value), the recommendation, and a "Rescore" button.
-- **FR-002**: The logo is the icon of the company's website when it has one, and the company's initials when it has not. The API finds the icon, keeps it, and serves it from the app's own host, so that a browser never calls a company's site.
+- **FR-002**: The logo is the icon of the company's website when it has one, and the company's initials when it has not. The API finds the icon, keeps it in its own R2 bucket for logos (apart from the bucket of documents, and apart for preview and production), and serves it from the app's own host, so that a browser never calls a company's site (`andexor-carmen-api` issue 238).
 - **FR-003**: The note box is always visible. Its label is only for assistive technology (no visible label). "Add note" is to the right of the box, on the same line, centered vertically against it.
 - **FR-004**: The sections are on one page, not tabs, also on phones. Contacts is a section of its own, not part of Overview. Overview has no profile summary, progress bar, or "fill the next blank": nothing on the page is a game.
 - **FR-005**: The next task panel has "Add task". It opens the task form of the Tasks section.
