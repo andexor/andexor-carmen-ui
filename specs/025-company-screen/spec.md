@@ -33,7 +33,7 @@ Author: Ed Jenkins <ed@andexor.net>
 ### User Story 3 - Tasks as a TODO list (Priority: P1)
 
 1. **Given** the next task panel,
-   **When** a person chooses "Add task",
+   **When** a person chooses "Add Task",
    **Then** the same form opens as from the Tasks section.
 2. **Given** a task,
    **When** a person selects its text,
@@ -43,16 +43,16 @@ Author: Ed Jenkins <ed@andexor.net>
 
 ### Company screen
 
-- **FR-001**: The header, left to right, has the company logo and four lines: business name, city, state, and ZIP code, website, and a select labelled "Stage". Then Need and Fit (each label above its value), the recommendation, and a "Rescore" button.
+- **FR-001**: The header, left to right, has the company logo and four lines: business name, city, state, and ZIP code, website, and a select labelled "Stage". Then Need and Fit (each label above its value), and the recommendation with the "Rescore" button below it.
 - **FR-002**: The logo is the icon of the company's website when it has one, and the company's initials when it has not. The API finds the icon, keeps it in its own R2 bucket for logos (apart from the bucket of documents, and apart for preview and production), and serves it from the app's own host, so that a browser never calls a company's site (`andexor-carmen-api` issue 238).
-- **FR-003**: The note box is always visible. Its label is only for assistive technology (no visible label). "Add note" is to the right of the box, on the same line, centered vertically against it.
+- **FR-003**: The note box is always visible. Its label is only for assistive technology (no visible label). "Add Note" is to the right of the box, on the same line, centered vertically against it.
 - **FR-004**: The sections are on one page, not tabs, also on phones. Contacts is a section of its own, not part of Overview. Overview has no profile summary, progress bar, or "fill the next blank": nothing on the page is a game.
-- **FR-005**: The next task panel has "Add task". It opens the task form of the Tasks section.
+- **FR-005**: The next task panel has "Add Task". It opens the task form of the Tasks section. With no open task that has a due date, it shows the oldest open question (spec 028). The primary contact panel has "Call" and "Email" buttons.
 - **FR-006**: Tasks has the sub-sections TODO and Completed, each with its count, and "None" when empty.
 - **FR-007**: "Need by service" lists only the services where a need was found: a service with at least one need question answered No, with those questions and their answers, worded as the rubric words them. With no scores, or no need found, it says "None". It has no meter, bar, or percentage, and no "not looked at". This replaces the per-service Need bars of PRD 5.3.
 - **FR-008**: Research and scoring covers every offered service, so that a scored company has no service that was not evaluated (needs the API).
-- **FR-009**: A change to a value is saved when the field loses focus, with no toast and no other message. A failure to save is the one case that says something, with the request id. Escape puts the saved value back.
-- **FR-010**: Every contact can be edited (name, title, email, phone, LinkedIn profile, primary) in the same form that adds one. A company and a contact each have a LinkedIn profile address.
+- **FR-009**: A change to a value is saved when the field loses focus, and also 2 seconds after the last keystroke when the person has not left the field, with no toast and no other message. A failure to save is the one case that says something, with the request id. Escape puts the saved value back.
+- **FR-010**: Contacts are cards in a grid, one per contact, each with the labels Title, Email, Phone, LinkedIn, and Primary in one column and the values aligned in the next ("None" for a blank one). The section heading has no count. Every contact can be edited (name, title, email, phone, LinkedIn profile, primary) in the same form that adds one. A company and a contact each have a LinkedIn profile address.
 - **FR-011**: The Timeline section has no count, and its columns are date, type, text, in that order.
 - **FR-012**: The Scoring section: the legend of the chart is at the bottom right. The horizontal scale of the chart follows "Compare with": its first day is the start of the chosen period and its last day is today. The reports are a table, oldest first, with the columns date, recommendation, Need, Fit, model, cost, and what we saw. The table shows the 4 newest reports ("Show all" shows every one).
 - **FR-013**: When the recommendation of a report differs from the report before it, the table shows one question between the two: "What happened between 11/30/2025 and 03/14/2026 that moved the recommendation from MAYBE to REACH OUT?", with an "Answer" button. The questions feature is `specs/028-questions/spec.md`.
@@ -67,8 +67,9 @@ Author: Ed Jenkins <ed@andexor.net>
 - **FR-019**: Every section heading is the same element, `h2` with one class, in the left filters, the cards at the right, and the sections of the page, so that a change to it is one change. It is not a `legend`. In the main column it is only as wide as its text and count need; in the left filters it has the full width of its container, with no rule above it; in the cards at the right it has no rule above it. A card at the right has a 2 px border in `--blue-50`.
 - **FR-020**: The brand is the Andexor logo (`logo-gold.svg`, as on `andexor-net-website`) with "Andexor Carmen". Its alternative text is "Andexor Network logo".
 
-- **FR-021**: A button's text is a verb, or a verb and a noun, with no other words: "Add task", "Add note", "Rescore", "Show all", "Use result".
+- **FR-021**: A button's text is a verb, or a verb and a noun, with no other words, in Title Case: "Add Task", "Add Note", "Rescore", "Show All", "Use Result". Headings, tile and card headings, and field labels are in Title Case too ("Reach Them", "Source Reference"; short words such as "by" and "at" stay lower case).
 - **FR-022**: In CSS, `font` is never written in its short form: `font-family`, `font-size`, `font-weight`, and `line-height` are separate properties. Headings, sub-headings, and legends use the Play font family. A text field filled in by the browser keeps the dark background of the other fields.
+- **FR-023**: On a desktop screen (768 px and wider) the sections of the wide column are 64 px apart, each section heading has 32 px above and below, the cards of the side column have 32 px above them, and the two columns are 48 px apart. A phone has no such spacing until Ed asks for it (Ed, 2026-12-06).
 
 ### Saved views
 

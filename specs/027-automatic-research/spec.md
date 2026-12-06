@@ -55,7 +55,8 @@ Author: Ed Jenkins <ed@andexor.net>
 - **FR-009**: The budget is one total for the whole app: the cost of every paid run, of every model, for every company, together (Ed, 2026-12-06). It is never counted per company or per model. Every paid run counts: research, scoring, comparisons, and domain searches. A run starts only while the day's spending is below the budget; the run that crosses it finishes. Automatic runs are made one at a time.
 - **FR-010**: At the budget, automatic runs wait for the next day. A run a person asks for is refused, and the screen says when runs resume, in local time. In a comparison, a model not yet started says "Not run: daily budget reached".
 - **FR-011**: The cost of a run is computed by code from its recorded tokens, searches, and the model's price. Provider bills are not read to enforce the budget: they arrive a day late.
-- **FR-012**: Every screen that starts runs shows "Spent today on all models and all companies: $x of $y", the same figure on every screen.
+- **FR-012**: Every screen that starts runs shows "Spent $x of $y today.", the same figure on every screen.
+- **FR-013**: Research also finds the Geographic Scale of the company: LOCAL, REGIONAL, NATIONAL, INTERNATIONAL, or UNKNOWN (SRT codes, shown as Local, Regional, National, International, Unknown). The evidence is the website (service-area pages, number and spread of locations, shipping, languages, a store locator) and the listings. With thin evidence the answer is UNKNOWN, never a guess. It replaces the rubric question "Do they sell to local customers?", is not part of Need or Fit, is a field of the company that a person can change (research never replaces a changed value), and is a filter (spec 024). Needs the API (Ed, 2026-12-06).
 
 ## How this breaks
 
