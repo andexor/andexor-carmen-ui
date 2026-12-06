@@ -12,7 +12,7 @@ Author: Ed Jenkins <ed@andexor.net>
 
 **Status**: Draft. Mock-up: https://claude.ai/artifact/FwLAnaNqkCuDfjKapCUxUA (Scoring and Tasks of a company, for example Oak Hill Law).
 
-**Input**: Issue #31, and Ed, 2026-12-06: when we notice a change in the recommendation, ask "What happened between 11/30/2025 and 03/14/2026 that moved the recommendation from MAYBE to REACH OUT?"; a "Question And Answer" feature with a new `qna` table; unanswered questions appear in the task list and in Next task; the question sits right in the list of reports. API side: `andexor-carmen-api` issue 233.
+**Input**: Issue #31, and Ed, 2026-12-06: when we notice a change in the recommendation, ask "What happened between 11/30/2025 and 03/14/2026 that moved the recommendation from MAYBE to REACH OUT?"; a "Question And Answer" feature with a new `qna` table; unanswered questions appear in the task list, in Next task, and on the Today page; the question sits right in the list of reports. Reports are observations and conclusions, so a person may ask any number of questions, also about the same report; the automatic question is only the first and most common kind. Two people may answer at once without a conflict. API side: `andexor-carmen-api` issue 233.
 
 ## User Scenarios & Testing
 
@@ -23,34 +23,50 @@ Author: Ed Jenkins <ed@andexor.net>
 
 ### User Story 2 - An open question is on the to-do list (Priority: P1)
 
-1. **Given** an unanswered question, **Then** it is in TODO of the Tasks section, after the tasks that have a due date, and Next task shows it when no task is due.
+1. **Given** an unanswered question, **Then** it is in TODO of the Tasks section, after the tasks that have a due date, and Next task shows it when no open task has a due date.
 2. **Given** a company with none, **Then** nothing is added and the sections say "None".
+3. **Given** open questions, **Then** the Today page lists them in a section "Questions", with the count, oldest first, "None" when empty, each with "Add answer".
+
+### User Story 3 - A person asks their own question (Priority: P2)
+
+1. **Given** a report, **When** a person chooses "Ask question" on its row and types a question, **Then** it is added under that report, whatever other questions it already has.
+2. **Given** the Tasks section, **When** a person chooses "Ask question", **Then** the question belongs to the company and to no report.
+
+### User Story 4 - Two people answer at once (Priority: P1)
+
+1. **Given** two people answering the same question at the same time, **Then** both answers are saved and shown one after the other, each with its author and time, and nobody gets an error.
 
 ## Requirements
 
-- **FR-001**: A change of recommendation between two consecutive reports of one company makes exactly one question, however many times the same pair is scored or read. The API makes it in the same transaction as the score that caused it.
-- **FR-002**: The question reads "What happened between {date of the first report} and {date of the second} that moved the recommendation from {first} to {second}?", with dates as MM/DD/YYYY and the two recommendations as uppercase words (for example MAYBE, REACH OUT). The UI builds the text from the two reports; the API stores the two reports and the two recommendation codes, not text.
-- **FR-003**: In the reports table the question is a full-width row between the two reports. It has the text, the answer if there is one, and one button: "Answer", or "Edit answer". The button has clear space above it.
-- **FR-004**: The form is a dialog with one labelled text field ("Answer"), required, at most 4000 characters, shown as plain text everywhere. Saving sends only the answer. A person can change an answer later; automation never writes or replaces one.
-- **FR-005**: In Tasks, an open question is a TODO item (the word "Question", its text, "Answer"), listed after the tasks with a due date, oldest first. An answered one is under Completed. The counts of the section, its heading, and the page navigation include them. Questions are not tasks in the database: the list is built from both.
-- **FR-006**: Next task shows the next task with a due date; with none, the oldest open question; with neither, "None". The "Next task" column of the company list is unchanged: a question has no due date.
-- **FR-007**: A question is never deleted by a person. It goes with its company.
-- **FR-008**: The list of reports shows the question for each report that is shown. When only the newest reports are shown, the question before the oldest of them is still shown.
+- **FR-001**: A question has a kind. `RECOMMENDATION_CHANGE` is made by the API, in the same transaction as the score that caused it, when the recommendation of a company differs from the recommendation of its previous report. `ASKED` is made by a person. Other kinds may come later as Ed finds them.
+- **FR-002**: Only a `RECOMMENDATION_CHANGE` question is limited to one for each pair of consecutive reports, by a unique index that holds for that kind only, so that two scores finishing at once do not make two. There is no limit on `ASKED` questions: any number may be asked about one report or one company, and the same words may be asked twice.
+- **FR-003**: The text of a `RECOMMENDATION_CHANGE` question is "What happened between {date of the first report} and {date of the second} that moved the recommendation from {first} to {second}?", with dates as MM/DD/YYYY and the recommendations as uppercase words (for example MAYBE, REACH OUT). The UI builds it from the two reports; the API stores the two reports and the two recommendation codes, not text. An `ASKED` question stores its own text (required, at most 1000 characters) and optionally the report it is about.
+- **FR-004**: In the reports table a question is a full-width row under the report it is about (for a `RECOMMENDATION_CHANGE`, between the two reports). It has the text and its answers, and the buttons "Add answer" and, for an `ASKED` question, nothing else. Each report row has "Ask question". The buttons have clear space above them.
+- **FR-005**: An answer is an entry, not one shared text: its text (required, 1 to 4000 characters, shown as plain text everywhere), its author, and its time. A question is answered when it has at least one entry. Saving adds an entry and never touches another. The entries are shown oldest first.
+- **FR-006**: A person may edit their own entry. That save carries the version of the entry it is based on; if the entry changed meanwhile (the same person on two devices), the answer is 409 and the form reads again and shows both. Nobody can edit another person's entry. Automation never writes or changes an entry.
+- **FR-007**: In Tasks, an open question is a TODO item (the word "Question", its text, "Add answer"), listed after the tasks with a due date, oldest first. An answered one is under Completed. The counts of the section, its heading, and the page navigation include them. Questions are not tasks in the database: the list is built from both.
+- **FR-008**: Next task, on the company screen and as the "Next task" column of the company list, shows the next task with a due date; with none, the oldest open question, as "Question: " and its whole text; with neither, "None". This changes `specs/016-company-next-task/spec.md`. When the column is sorted, a question counts as having no due date, so it sorts after every task with a date.
+- **FR-009**: The Today page has the section "Questions" of the open questions of every company, oldest first, 10 or 100 to a page as for every list, each with the company name (a link) and "Add answer".
+- **FR-010**: A question and its entries are never deleted by a person. They go with their company.
+- **FR-011**: When only the newest reports are shown, the questions under a shown report are shown, and so is the `RECOMMENDATION_CHANGE` question before the oldest of them.
 
 ## How this breaks
 
 | What goes wrong | What happens |
 |-----------------|--------------|
-| Two scores of one company finish at once | One question: a unique index on company, first report, and second report, and an insert that ignores a duplicate |
-| Two people answer at once | The save carries the version it was based on; the second gets 409, the form reads again and shows both |
-| An answer is empty, too long, or contains markup | The form refuses empty and too long with a reason; markup is stored as typed and shown as text |
+| Two scores of one company finish at once | One `RECOMMENDATION_CHANGE` question: the unique index of that kind, and an insert that ignores a duplicate |
+| Two people answer at once | Two entries; each insert stands alone, so there is nothing to conflict |
+| A person edits their entry on two devices | The second save is 409; the form reads again and shows both |
+| An answer or question is empty, too long, or contains markup | The form refuses empty and too long with a reason; markup is stored as typed and shown as text |
 | The save fails | The dialog keeps the text and says why, with the request id |
 | A report is added between two others later | Does not happen: reports are only added at the end. A pair that is no longer consecutive keeps its question |
 | The recommendation changes back and forth | One question for each change |
+| A question names a report of another company | The API refuses it (422) and the database has a foreign key that checks the company |
 | The same page is open on two devices | The answer appears on the other after the next read; no push |
+| Many open questions | The lists are paged; the Today page and Next task read the oldest first |
 
 ## Success Criteria
 
-- **SC-001**: A Playwright journey finds the question between two reports of a seeded company, answers it, and finds it under Completed after a reload.
+- **SC-001**: A Playwright journey finds the question between two reports of a seeded company, answers it as two people at once, asks one more question about the same report, and finds the first under Completed and the second under TODO after a reload.
 - **SC-002**: Feature 001 adds a test that fails when a question is drawn outside the one shared helper that builds its text.
-- **SC-003**: The API issue has a test with two scores finishing at once and a test with two answers at once, on the real schema.
+- **SC-003**: The API issue has a test with two scores finishing at once (one question) and a test with two answers at once (two entries), on the real schema.
