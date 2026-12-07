@@ -77,7 +77,7 @@ Author: Ed Jenkins <ed@andexor.net>
 - **FR-012**: There is no key. The list has the headings REACH OUT, MAYBE, and SKIP, each with its dot color and count, "None" when empty. Within a heading: Need from high to low, then Fit, then name.
 - **FR-013**: A company without both Fit and Need is neither shown nor mentioned in the grid view, and the grid view's counts are of the companies shown. The table view lists it.
 - **FR-014**: A company that is MAYBE only because confidence is low says "low confidence" in the list.
-- **FR-015**: Under SKIP, the main reason comes from the API, which computes it from the rubric. When there is none, no line is shown.
+- **FR-015**: Under SKIP and under REACH OUT, a quick reason comes from the API, which computes it from the rubric. For SKIP it is the one answer that decided it. For REACH OUT (Ed, 2026-12-07) it is the strongest need found, worded as the rubric words it, and the fit answer that supports it ("Why: Do they appear in local search results? No. Do they have a marketing budget? Yes"). A SKIP reason is in a warm red and a REACH OUT reason in green. When there is none, no line is shown.
 - **FR-016**: The grid reads again when the screen regains focus, and every 60 seconds while it is visible, so that scores that were pending appear without a reload.
 - **FR-017**: The grid loads every page, or says that it is partial.
 - **FR-026**: Companies that share a place on the grid are listed in one order everywhere: Need (highest first), then Fit (highest first), then name (A to Z). The tooltip of a place with several companies and the list in the right panel use the same order (Ed, 2026-12-06).
