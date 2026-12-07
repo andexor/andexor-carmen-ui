@@ -27,6 +27,13 @@ Needed before the pull request of feature 001 can pass. The token is the one in 
 - [ ] Run `/reload-plugins` in Claude Code, so the Cloudflare plugin is loaded afresh.
 - [ ] Optional: the plugin `cloudflare` is installed twice, from `claude-plugins-official` and from `cloudflare`. Remove one: `claude plugin uninstall cloudflare@claude-plugins-official`.
 
+### Cloudflare: a read-only billing token
+
+For reading what Cloudflare itself charges (Workers AI, D1, Queues). It does not cover the Claude or TypeSafe bills, and the app does not use it.
+
+- [ ] In the dashboard: Manage account, Account API tokens, Create Token, Create Custom Token. Name `carmen-billing-read`. One permission: Account, Billing, Read. Account resources: this account only. Set an end date.
+- [ ] Add the token to `.env` of this repo as `CLOUDFLARE_BILLING_TOKEN`. Do not name it `CLOUDFLARE_API_TOKEN`, and do not paste it into a chat.
+
 ### Later
 
 - [ ] In `andexor-carmen-api/MANUAL-TASKS.md`, mark "copy the constitution into `andexor-carmen-ui`" as done (a change in that repo).
