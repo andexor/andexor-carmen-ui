@@ -52,7 +52,7 @@ Author: Ed Jenkins <ed@andexor.net>
 - **FR-001**: Filters are in the left navigation, below the screen links. At their top are the applied filters as chips, each removable, and "Clear". With none applied it reads "None".
 - **FR-002**: A change applies at once. Several options of one group widen the result; the groups together narrow it. The search text is a chip too.
 - **FR-003**: Every option shows how many companies it would match. The count is a bare number, without parentheses, also in other headings. An option with none stays visible, dimmed, with 0.
-- **FR-004**: On Companies the groups are Recommendation, Stage, City and state, ZIP code, Source, Service needed, Geographic scale (Local, Regional, National, International, Unknown; spec 027 FR-013), Owner ("Mine"), and Archived. Stage tabs are removed. City and state, and ZIP code, show the five options with the most companies and every ticked one, then "Show all n".
+- **FR-004**: On Companies the groups are Recommendation, Stage, City and state, ZIP code, Source, Service needed (the options and their names come from `GET /api/v1/services`, never from the UI), Geographic scale (Local, Regional, National, International, Unknown; spec 027 FR-013), Owner ("Mine"), and Archived. Stage tabs are removed. City and state, and ZIP code, show the five options with the most companies and every ticked one, then "Show all n".
 - **FR-025**: The search box has no visible label, but has an accessible one ("Search").
 - **FR-005**: Ticking a filter never opens a record by itself, also when one result is left. A submitted search does (`specs/022-search/spec.md`).
 - **FR-006**: The filters are saved with the view (`specs/023-saved-views/spec.md`).
