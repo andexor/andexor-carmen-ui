@@ -31,7 +31,6 @@ next-env.d.ts
 # Environment
 .env
 .env.*
-!.env.example
 
 # Editor / OS
 .DS_Store

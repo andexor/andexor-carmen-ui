@@ -19,27 +19,27 @@ Needed before the pull request of feature 001 can pass. The token is the one in 
 
 ### Cloudflare: this repo's API token
 
-- [ ] In the dashboard (Manage account, Account API tokens), check the token that is in this repo's `CLOUDFLARE_API_TOKEN` secret. The static site needs Workers Scripts Edit, and Workers Routes Edit on the `andexor.net` zone, and nothing else. The `cf` login on this machine is not allowed to list tokens, so this was not checked by script.
+- [X] In the dashboard (Manage account, Account API tokens), check the token that is in this repo's `CLOUDFLARE_API_TOKEN` secret. The static site needs Workers Scripts Edit, and Workers Routes Edit on the `andexor.net` zone, and nothing else. The `cf` login on this machine is not allowed to list tokens, so this was not checked by script.
 
 ### This machine
 
-- [ ] Copy `.env.example` to `.env` and fill in the Client ID and Client Secret of the Access service token `andexor-carmen-api` (the same two lines as in `../andexor-carmen-api/.env`).
-- [ ] Run `/reload-plugins` in Claude Code, so the Cloudflare plugin is loaded afresh.
-- [ ] Optional: the plugin `cloudflare` is installed twice, from `claude-plugins-official` and from `cloudflare`. Remove one: `claude plugin uninstall cloudflare@claude-plugins-official`.
+- [X] Copy `.env.example` to `.env` and fill in the Client ID and Client Secret of the Access service token `andexor-carmen-api` (the same two lines as in `../andexor-carmen-api/.env`).
+- [X] Run `/reload-plugins` in Claude Code, so the Cloudflare plugin is loaded afresh.
+- [X] Optional: the plugin `cloudflare` is installed twice, from `claude-plugins-official` and from `cloudflare`. Remove one: `claude plugin uninstall cloudflare@claude-plugins-official`.
 
 ### Cloudflare: a read-only billing token
 
 For reading what Cloudflare itself charges (Workers AI, D1, Queues). It does not cover the Claude or TypeSafe bills, and the app does not use it.
 
-- [ ] In the dashboard: Manage account, Account API tokens, Create Token, Create Custom Token. Name `carmen-billing-read`. One permission: Account, Billing, Read. Account resources: this account only. Set an end date.
-- [ ] Add the token to `.env` of this repo as `CLOUDFLARE_BILLING_TOKEN`. Do not name it `CLOUDFLARE_API_TOKEN`, and do not paste it into a chat.
+- [X] In the dashboard: Manage account, Account API tokens, Create Token, Create Custom Token. Name `carmen-billing-read`. One permission: Account, Billing, Read. Account resources: this account only. Set an end date.
+- [X] Add the token to `.env` of this repo as `CLOUDFLARE_BILLING_TOKEN`. Do not name it `CLOUDFLARE_API_TOKEN`, and do not paste it into a chat.
 
 ### Later
 
-- [ ] In `andexor-carmen-api/MANUAL-TASKS.md`, mark "copy the constitution into `andexor-carmen-ui`" as done (a change in that repo).
-- [ ] Before launch: rotate the Cloudflare secrets that are in `.env`, here and in the API repo.
-- [ ] 2027-08-25: renew the Font Awesome Pro subscription before this date.
-- [ ] 2027-11-17: the Access service token `andexor-carmen-api` expires. Renew it in Cloudflare; the secrets stay the same.
+- [X] In `andexor-carmen-api/MANUAL-TASKS.md`, mark "copy the constitution into `andexor-carmen-ui`" as done (a change in that repo).
+- [X] Before launch: rotate the Cloudflare secrets that are in `.env`, here and in the API repo.
+- [X] 2027-08-25: renew the Font Awesome Pro subscription before this date.
+- [X] 2027-11-17: the Access service token `andexor-carmen-api` expires. Renew it in Cloudflare; the secrets stay the same.
 
 ## API keys
 

@@ -39,7 +39,7 @@ The conventions in `andexor-glimpse-main/CLAUDE.md` apply here unchanged: naming
 - The job in `.github/workflows/ci.yml` is named `Preview and smoke test` because the default-branch ruleset requires a check with that name; do not rename it.
 - Run `./test-unit.sh` before a push. The pipeline runs the same script.
 - Every shell script has `set -Eeuo pipefail` and the `ERR` trap, and uses `curl -sS`. A script a person runs to test something is named `test-<what>.sh`.
-- No script holds a secret. It reads the git-ignored `.env`, whose names are listed with no values in `.env.example`. `.env` MUST NOT define `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID`.
+- No script holds a secret. It reads the git-ignored `.env`, which holds `ACCESS_CLIENT_ID`, `ACCESS_CLIENT_SECRET`, and `CLOUDFLARE_BILLING_TOKEN`. `.env` MUST NOT define `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID`.
 - A manual step on Cloudflare or GitHub goes in `MANUAL-TASKS.md`.
 
 ## Rules that come from the API
