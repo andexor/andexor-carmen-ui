@@ -66,7 +66,7 @@ Then log in. Use the browser-callback flow, not the default device-code flow.
 
 Both Carmen hostnames sit behind Cloudflare Access. Tests sign in to the preview with the service token `andexor-carmen-api`.
 
-> Copy `.env.example` to `.env` and fill in the Client ID and the Client Secret.
+> Create `.env` with `ACCESS_CLIENT_ID` and `ACCESS_CLIENT_SECRET`, the Client ID and the Client Secret.
 
 `.env` is git-ignored. Never commit the token.
 
