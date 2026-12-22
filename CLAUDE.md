@@ -41,6 +41,9 @@ The conventions in `andexor-glimpse-main/CLAUDE.md` apply here unchanged: naming
 - Every shell script has `set -Eeuo pipefail` and the `ERR` trap, and uses `curl -sS`. A script a person runs to test something is named `test-<what>.sh`.
 - No script holds a secret. It reads the git-ignored `.env`, which holds `ACCESS_CLIENT_ID`, `ACCESS_CLIENT_SECRET`, and `CLOUDFLARE_BILLING_TOKEN`. `.env` MUST NOT define `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID`.
 - A manual step on Cloudflare or GitHub goes in `MANUAL-TASKS.md`.
+- Every commit says "Closes #XX" at the end of the git commit message, where XX is the issue number. Make sure there is a space between the end of the message and "Closes".
+- Every PR says "Closes #XX", where XX is the issue number.
+- When work is split into parts, split the issue too: create a new issue for each part, and let each PR match one issue.
 6. **Filters** are in the left navigation, apply at once, and show as removable chips with "Clear all"; every option has its count. No tabs or loose buttons as filters (`specs/024-filters-and-grid/spec.md`).
 
 ## Rules that come from the API
